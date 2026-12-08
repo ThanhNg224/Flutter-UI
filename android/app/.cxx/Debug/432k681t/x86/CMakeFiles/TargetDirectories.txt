@@ -1,2 +1,0 @@
-C:/Users/Acer/Desktop/Works/Flutter-UI/android/app/.cxx/Debug/432k681t/x86/CMakeFiles/edit_cache.dir
-C:/Users/Acer/Desktop/Works/Flutter-UI/android/app/.cxx/Debug/432k681t/x86/CMakeFiles/rebuild_cache.dir
