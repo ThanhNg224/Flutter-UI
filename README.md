@@ -27,4 +27,4 @@ flutter run
 
 Startup initializes Firebase, not just the demos that mention it. Use your own development Firebase configuration for the target platform, and configure OneSignal before testing its notification flow. [Platform selection](lib/firebase_options.dart) does not configure every Flutter target.
 
-`flutter analyze` is available for source checks. The repository's [counter test](test/widget_test.dart) is still a scaffold and does not verify the gallery. An Android build, connected services, and device behavior were not verified in the last maintenance pass.
+`flutter analyze` is available for source checks. Run `flutter test` for the [gallery route widget tests](test/widget_test.dart), which render default and named collections without starting connected services. The PR workflow runs these checks with Flutter 3.29.3 and the checked-in lockfile. Android builds, connected services, and device behavior are not covered.
