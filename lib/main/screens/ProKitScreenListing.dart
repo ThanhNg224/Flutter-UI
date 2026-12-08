@@ -32,9 +32,7 @@ class ProKitScreenListingState extends State<ProKitScreenListing> {
   @override
   void initState() {
     super.initState();
-    if (widget.proTheme!.sub_kits != null) {
-      list.addAll(widget.proTheme!.sub_kits!);
-    }
+    list.addAll(widget.proTheme?.sub_kits ?? const <ProTheme>[]);
 
     // if (isMobile) {
     //   myBanner = BannerAd(
@@ -55,7 +53,8 @@ class ProKitScreenListingState extends State<ProKitScreenListing> {
     //   myBanner!.load();
     // }
     afterBuildCreated(() {
-      changeStatusColor(appStore.scaffoldBackground!);
+      final background = appStore.scaffoldBackground;
+      if (mounted && background != null) changeStatusColor(background);
     });
     //
   }
@@ -73,7 +72,7 @@ class ProKitScreenListingState extends State<ProKitScreenListing> {
       builder: (_) => Scaffold(
         appBar: appBar(
           context,
-          widget.proTheme!.name ?? widget.proTheme!.name!,
+          widget.proTheme?.name ?? 'UI Gallery',
           iconColor: Theme.of(context).iconTheme.color,
           actions: [
             Tooltip(
@@ -99,12 +98,18 @@ class ProKitScreenListingState extends State<ProKitScreenListing> {
                 children: <Widget>[
                   Container(
                     margin: EdgeInsets.all(16),
-                    child: widget.proTheme!.show_cover!
+                    child: widget.proTheme?.show_cover == true
                         ? Image.asset(app_bg_cover_image,
                             height: context.height() / 4)
                         : null,
                   ),
-                  ThemeList(list),
+                  if (list.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Text('No examples in this collection.'),
+                    )
+                  else
+                    ThemeList(list),
                 ],
               ),
             ),
